@@ -28,17 +28,18 @@ def main():
     agent = AIAgent()
 
     run_once = "--once" in sys.argv
+    max_emails = 5 if run_once else 10
 
-    print("[OK] Active & Listening for new emails...")
+    print("[OK] Active & Listening for new emails...", flush=True)
     if run_once:
-        print("[MODE] Single execution run (--once)")
+        print(f"[MODE] Single execution run (--once, max {max_emails} emails)", flush=True)
     else:
-        print(f"[OK] Polling interval: {config.POLL_INTERVAL_SECONDS} seconds.\n")
+        print(f"[OK] Polling interval: {config.POLL_INTERVAL_SECONDS} seconds.\n", flush=True)
 
     try:
         while True:
-            print(f"[{datetime.now().strftime('%H:%M:%S')}] Checking inbox for unread emails...")
-            emails = gmail_service.fetch_unread_emails(max_results=10)
+            print(f"[{datetime.now().strftime('%H:%M:%S')}] Checking inbox for unread emails...", flush=True)
+            emails = gmail_service.fetch_unread_emails(max_results=max_emails)
 
             if not emails:
                 print("   No unread emails found.")

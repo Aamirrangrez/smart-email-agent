@@ -45,4 +45,6 @@ jobs:
           fi
 
       - name: Run AI Agent
-        run: python main.py --once
+        env:
+          PYTHONUNBUFFERED: "1"
+        run: python -u main.py --once
