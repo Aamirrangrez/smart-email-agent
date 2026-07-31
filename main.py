@@ -59,6 +59,11 @@ def main():
                     print(f"      Category: {category}")
                     print(f"      Reason: {reasoning}")
 
+                    # Skip if AI analysis failed (will retry next run)
+                    if category == "_FAILED":
+                        print(f"      [SKIP] AI failed - email will be retried next run.")
+                        continue
+
                     # 1. Apply Label
                     gmail_service.apply_label(email["id"], category)
                     print(f"      [LABEL] Applied: {config.LABELS.get(category, category)}")
@@ -98,10 +103,10 @@ def main():
                         )
                         print(f"      [TRACK] Added to follow-up tracker.")
 
-                    # Rate limit: wait 13s between emails (free tier = 5 req/min)
+                    # Rate limit: wait 20s between emails (free tier safety)
                     if idx < len(emails):
-                        print(f"      [WAIT] Pausing 13s for rate limit...")
-                        time.sleep(13)
+                        print(f"      [WAIT] Pausing 20s for rate limit...", flush=True)
+                        time.sleep(20)
 
             # Check Overdue Follow-ups
             overdue = followup_tracker.get_overdue_followups()

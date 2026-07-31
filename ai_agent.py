@@ -51,10 +51,10 @@ Email Body:
                     print(f"      [AI ERROR] {e}")
                     break
 
-        # Fallback output if all retries fail
+        # Fallback output if all retries fail - use _FAILED so main.py skips this email
         return {
-            "category": "FYI",
-            "reasoning": "AI analysis unavailable - defaulted to FYI",
+            "category": "_FAILED",
+            "reasoning": "AI analysis unavailable - will retry next run",
             "invoice_data": None,
             "draft_reply": None,
             "should_track_followup": False
