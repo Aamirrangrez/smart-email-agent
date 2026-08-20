@@ -19,12 +19,18 @@ class GmailService:
             creds = Credentials.from_authorized_user_file(str(config.TOKEN_PATH), config.SCOPES)
         if not creds or not creds.valid:
             if creds and creds.expired and creds.refresh_token:
-                creds.refresh(Request())
-            else:
+                try:
+                    creds.refresh(Request())
+                except Exception as e:
+                    print(f"[AUTH WARNING] Refresh token expired/revoked ({e}). Requesting new authorization...")
+                    creds = None
+
+            if not creds:
                 flow = InstalledAppFlow.from_client_secrets_file(
                     str(config.CREDENTIALS_PATH), config.SCOPES
                 )
                 creds = flow.run_local_server(port=0)
+
             with open(config.TOKEN_PATH, "w") as token:
                 token.write(creds.to_json())
         return creds
