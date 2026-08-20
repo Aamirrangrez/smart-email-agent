@@ -15,7 +15,7 @@ system_prompt = open("prompts/system_prompt.txt", "r").read()
 
 for email in test_emails:
     response = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
+        model="llama-3.1-8b-instant",
         messages=[
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": f"Subject: {email['subject']}\nBody: {email['body']}"}

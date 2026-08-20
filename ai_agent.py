@@ -8,8 +8,8 @@ import config
 class AIAgent:
     def __init__(self):
         self.system_prompt = self._load_prompt()
-        self.gemini_model = "gemini-2.0-flash"
-        self.groq_model = "llama-3.3-70b-versatile"
+        self.gemini_model = "gemini-3.6-flash"
+        self.groq_model = "openai/gpt-oss-120b"
 
         # Initialize Gemini client if key is available
         self.gemini_client = None
